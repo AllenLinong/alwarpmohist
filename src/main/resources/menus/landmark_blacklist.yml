@@ -1,0 +1,57 @@
+config_version: 4
+
+# 地标黑名单 - 管理禁止访问此地标的玩家
+landmark_blacklist:
+  title: "&a地标黑名单"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "N###T#S#P"
+  items:
+    A:
+      type: PLAYER_HEAD
+      name: "&c%blacklist_name%"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&bShift+左键&a➤&f移除"
+      action: ""
+      shift_left_action: "remove_blacklist:%blacklist_uuid%"
+    T:
+      type: REDSTONE
+      name: "&c添加黑名单"
+      lore:
+        - "&a▸&7当前黑名单：&f%landmark_blacklist_count% &7人"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f添加新黑名单玩家"
+      action: "add_blacklist"
+    S:
+      type: BARRIER
+      name: "&c返回"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f返回地标管理"
+      action: "return_landmark_manage"
+    N:
+      type: ARROW
+      name: "&a上一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到上一页"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&a下一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到下一页"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

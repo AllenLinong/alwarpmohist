@@ -1,0 +1,60 @@
+config_version: 5
+
+# 地标管理员 — 管理地标的管理组成员
+landmark_admins:
+  title: "&a地标管理员"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "N###T#S#P"
+  items:
+    A:
+      type: PLAYER_HEAD
+      name: "&a%admin_name%"
+      lore:
+        - "&6▶ &8管理员信息"
+        - "&a▸&7(%admin_role%)"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&bShift+左键&a➤&f移除"
+      action: ""
+      shift_left_action: "remove_manager:%admin_uuid%"
+    T:
+      type: EMERALD
+      name: "&a添加管理员"
+      lore:
+        - "&a▸&7当前管理员：&f%landmark_admin_count% &7人"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f添加新管理员"
+      action: "add_manager"
+    S:
+      type: BARRIER
+      name: "&c返回"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f返回地标管理"
+      action: "return_landmark_manage"
+    N:
+      type: ARROW
+      name: "&a上一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到上一页"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&a下一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到下一页"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

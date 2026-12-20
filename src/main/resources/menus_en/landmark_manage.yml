@@ -1,0 +1,176 @@
+config_version: 8
+
+# Landmark Management — edit single landmark properties
+# Title map: shape = owner/admin layout title, admin_shape = manager (other's landmark) layout title.
+# Legacy form also works: title: "..." + admin_title: "...".
+landmark_manage:
+  title:
+    shape: "&aManage Landmark"
+    admin_shape: "&aManage Other Landmark"
+  shape:
+    - "R###Z####"
+    - "#A#S#W#O#"
+    - "#B#C#D#E#"
+    - "H###Q###X"
+  admin_shape:
+    - "R###Z####"
+    - "#A##W##O#"
+    - "#B##C##D#"
+    - "####Q###X"
+  items:
+    R:
+      type: CLOCK
+      name: "&aRenew Landmark"
+      lore:
+        - "&6▶ &8Renewal details"
+        - "&a▸&7Renewals: &f%renewal_periods% (%renewal_days% days)"
+        - "&a▸&7Total renewal cost: &6%renewal_total_cost% %renewal_currency%"
+        - ""
+        - "&6▶ &8Payment"
+        - "&a▸&7Payment is only taken when you save."
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&bShift+Left click&a➤&fAdd %renewal_period_days% days"
+        - "&7•&bShift+Right click&a➤&fRemove %renewal_period_days% days"
+        - "&7•&eRight click&a➤&fClear pending renewals"
+      right_action: "clear_landmark_renewal"
+      shift_left_action: "increase_landmark_renewal"
+      shift_right_action: "decrease_landmark_renewal"
+    Z:
+      type: ENDER_PEARL
+      name: "&aSet Teleport Point"
+      lore:
+        - "&6▶ &8Location"
+        - "&a▸&7Server: &f%landmark_server%"
+        - "&a▸&7World: &f%landmark_world%"
+        - "&a▸&7Coordinates: &f%landmark_location%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fUse your current position"
+      action: "set_location"
+    A:
+      type: NAME_TAG
+      name: "&aSet Name"
+      lore:
+        - "&6▶ &8Current name"
+        - "&a▸%landmark_name%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fChange name"
+        - "&7•&eRight click&a➤&fSet name color"
+      action: "set_name"
+      right_action: "open_landmark_color:name"
+    S:
+      type: PLAYER_HEAD
+      name: "&aManagers"
+      lore:
+        - "&6▶ &8About"
+        - "&a▸&7Managers can help edit this landmark."
+        - "&a▸&7Managers: &f%landmark_admin_count%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fView or edit landmark managers"
+      action: "open_admin_interface"
+    W:
+      type: ITEM_FRAME
+      name: "&aSet Icon"
+      lore:
+        - "&6▶ &8About"
+        - "&a▸&7Change the icon shown for this landmark."
+        - "&a▸&7Confirm in chat, then save the landmark to apply."
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fUse the held item as the icon"
+        - "&7•&eRight click&a➤&fRestore server default icon"
+      action: "set_icon"
+      right_action: "reset_icon"
+    O:
+      type: OAK_DOOR
+      name: "&aVisibility"
+      lore:
+        - "&6▶ &8Visibility"
+        - "&a▸&7Visibility: &f%landmark_private%"
+        - ""
+        - "&6▶ &8Notes"
+        - "&a▸&7Saving as private clears this landmark's favorites."
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fToggle public or private"
+      action: "toggle_private"
+    B:
+      type: PAPER
+      name: "&aSet Description"
+      lore:
+        - "&6▶ &8Current description"
+        - "&a▸%landmark_description%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fChange description"
+        - "&7•&eRight click&a➤&fSet description color"
+      action: "set_description"
+      right_action: "open_landmark_color:description"
+    C:
+      type: BOOKSHELF
+      name: "&aSet Category"
+      lore:
+        - "&6▶ &8Category details"
+        - "&a▸&7Current category: &f%landmark_category%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fChoose a category"
+      action: "set_category"
+    D:
+      type: GOLD_INGOT
+      name: "&aSet Price"
+      lore:
+        - "&6▶ &8Price details"
+        - "&a▸&7Teleport price: %landmark_price%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fEdit teleport price"
+      action: "set_price"
+    E:
+      type: RED_WOOL
+      name: "&cDelete"
+      lore:
+        - "&6▶ &8Warning"
+        - "&a▸&cDeletion cannot be undone."
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fRequest deletion confirmation"
+      action: "delete_landmark"
+    H:
+      type: BLACK_BANNER
+      name: "&cBlacklist"
+      lore:
+        - "&6▶ &8Notes"
+        - "&a▸&7Blocked players cannot teleport, favorite, or review."
+        - "&a▸&7Blocked players: &f%landmark_blacklist_count%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fManage blacklist"
+      action: "open_blacklist_interface"
+    Q:
+      type: GREEN_WOOL
+      name: "&aSave"
+      lore:
+        - "&6▶ &8Expiration"
+        - "&a▸%landmark_expiration_status%"
+        - "&a▸%landmark_expiration_detail%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSave landmark changes"
+      action: "save_landmark"
+    X:
+      type: BARRIER
+      name: "&cCancel"
+      lore:
+        - "&6▶ &8Notes"
+        - "&a▸&7Returning does not save or charge you."
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fReturn to My Landmarks"
+      action: "open_gui:my_landmarks"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

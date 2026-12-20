@@ -1,0 +1,176 @@
+config_version: 8
+
+# 地标管理 — 编辑单个地标的属性
+# 标题映射：shape = 拥有者/管理员布局的标题，admin_shape = 地标管理员（他人地标）布局的标题。
+# 也兼容旧写法：title: "&a地标管理" + admin_title: "&a他人地标管理"。
+landmark_manage:
+  title:
+    shape: "&a地标管理"
+    admin_shape: "&a他人地标管理"
+  shape:
+    - "R###Z####"
+    - "#A#S#W#O#"
+    - "#B#C#D#E#"
+    - "H###Q###X"
+  admin_shape:
+    - "R###Z####"
+    - "#A##W##O#"
+    - "#B##C##D#"
+    - "####Q###X"
+  items:
+    R:
+      type: CLOCK
+      name: "&a地标续费"
+      lore:
+        - "&6▶ &8续费信息"
+        - "&a▸&7续费次数：&f%renewal_periods%（%renewal_days% 天）"
+        - "&a▸&7续费总价：&6%renewal_total_cost% %renewal_currency%"
+        - ""
+        - "&6▶ &8功能说明"
+        - "&a▸&7选择不扣费，确认保存时结算。"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&bShift+左键&a➤&f加 %renewal_period_days% 天"
+        - "&7•&bShift+右键&a➤&f减 %renewal_period_days% 天"
+        - "&7•&e鼠标右键&a➤&f清空本次续费"
+      right_action: "clear_landmark_renewal"
+      shift_left_action: "increase_landmark_renewal"
+      shift_right_action: "decrease_landmark_renewal"
+    Z:
+      type: ENDER_PEARL
+      name: "&a设置传送点"
+      lore:
+        - "&6▶ &8传送点信息"
+        - "&a▸&7服务器：&f%landmark_server%"
+        - "&a▸&7世界：&f%landmark_world%"
+        - "&a▸&7坐标：&f%landmark_location%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f设为你的当前位置"
+      action: "set_location"
+    A:
+      type: NAME_TAG
+      name: "&a设置地标名称"
+      lore:
+        - "&6▶ &8当前名称"
+        - "&a▸%landmark_name%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f修改名称"
+        - "&7•&e鼠标右键&a➤&f设置名称颜色"
+      action: "set_name"
+      right_action: "open_landmark_color:name"
+    S:
+      type: PLAYER_HEAD
+      name: "&a管理员列表"
+      lore:
+        - "&6▶ &8功能说明"
+        - "&a▸&7地标管理员可以协助编辑此地标。"
+        - "&a▸&7当前管理员：&f%landmark_admin_count% &7人"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看或管理地标管理员"
+      action: "open_admin_interface"
+    W:
+      type: ITEM_FRAME
+      name: "&a设置地标图标"
+      lore:
+        - "&6▶ &8功能说明"
+        - "&a▸&7用手持物品更换此地标的展示图标。"
+        - "&a▸&7在聊天中确认后，点击「确认保存」生效。"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f使用手持物品作为图标"
+        - "&7•&e鼠标右键&a➤&f恢复服务器默认图标"
+      action: "set_icon"
+      right_action: "reset_icon"
+    O:
+      type: OAK_DOOR
+      name: "&a私有设置"
+      lore:
+        - "&6▶ &8公开状态"
+        - "&a▸&7可见性：&f%landmark_private%"
+        - ""
+        - "&6▶ &8功能说明"
+        - "&a▸&7保存为私有后，会清空该地标的收藏。"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f切换公开或私有"
+      action: "toggle_private"
+    B:
+      type: PAPER
+      name: "&a设置地标描述"
+      lore:
+        - "&6▶ &8当前描述"
+        - "&a▸%landmark_description%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f修改描述"
+        - "&7•&e鼠标右键&a➤&f设置描述颜色"
+      action: "set_description"
+      right_action: "open_landmark_color:description"
+    C:
+      type: BOOKSHELF
+      name: "&a设置地标分类"
+      lore:
+        - "&6▶ &8分类信息"
+        - "&a▸&7当前分类：&f%landmark_category%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f选择分类"
+      action: "set_category"
+    D:
+      type: GOLD_INGOT
+      name: "&a设置传送费用"
+      lore:
+        - "&6▶ &8费用信息"
+        - "&a▸&7传送费用：%landmark_price%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f修改传送费用"
+      action: "set_price"
+    E:
+      type: RED_WOOL
+      name: "&c删除地标"
+      lore:
+        - "&6▶ &8注意事项"
+        - "&a▸&c删除后无法恢复。"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f发起删除确认"
+      action: "delete_landmark"
+    H:
+      type: BLACK_BANNER
+      name: "&c黑名单"
+      lore:
+        - "&6▶ &8功能说明"
+        - "&a▸&7黑名单玩家无法传送、收藏或评论。"
+        - "&a▸&7当前黑名单：&f%landmark_blacklist_count% &7人"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f管理黑名单"
+      action: "open_blacklist_interface"
+    Q:
+      type: GREEN_WOOL
+      name: "&a确认保存"
+      lore:
+        - "&6▶ &8地标期限"
+        - "&a▸%landmark_expiration_status%"
+        - "&a▸%landmark_expiration_detail%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f保存地标修改"
+      action: "save_landmark"
+    X:
+      type: BARRIER
+      name: "&c取消"
+      lore:
+        - "&6▶ &8功能说明"
+        - "&a▸&7返回时不保存或扣费。"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f返回我的地标"
+      action: "open_gui:my_landmarks"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

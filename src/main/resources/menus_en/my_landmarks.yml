@@ -1,0 +1,82 @@
+config_version: 6
+
+# My Landmarks — manage your own landmarks
+my_landmarks:
+  title: "&aMy Landmarks"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#S#F#Q#P"
+  items:
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8Description"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Owner: %landmark_owner%"
+        - "&a▸&7Category: %landmark_category%"
+        - "&a▸&7Visits: %landmark_visits%"
+        - "&a▸&7Price: %landmark_price%"
+        - "&a▸&7Visibility: %landmark_private%"
+        - "&a▸&7Expiration: %landmark_expiration%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fTeleport"
+        - "&7•&eRight click&a➤&fManage"
+      action: "teleport:%landmark_id%"
+      right_action: "open_gui:landmark_manage:%landmark_id%"
+    F:
+      type: BOOK
+      name: "&aMain Menu"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fReturn to the main menu"
+      action: "open_gui:main_menu"
+    S:
+      type: MAP
+      name: "&aManaged Landmarks"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fView landmarks where you have manager access"
+      action: "open_gui:managed_landmarks"
+    Q:
+      type: GOLD_INGOT
+      name: "&6Claim Income"
+      lore:
+        - "&6▶ &8Income details"
+        - "&a▸&7Pending: &6%pending_income% coins"
+        - "&a▸&7Tax rate: &e%income_tax_rate%%"
+        - "&a▸&7Claimable: &6%claimable_income% coins"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fClaim"
+      action: "claim_income"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

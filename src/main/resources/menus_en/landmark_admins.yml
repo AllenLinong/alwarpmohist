@@ -1,0 +1,60 @@
+config_version: 5
+
+# Landmark Admins — manage admin members
+landmark_admins:
+  title: "&aLandmark Admins"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "N###T#S#P"
+  items:
+    A:
+      type: PLAYER_HEAD
+      name: "&a%admin_name%"
+      lore:
+        - "&6▶ &8Manager details"
+        - "&a▸&7(%admin_role%)"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&bShift+Left click&a➤&fRemove"
+      action: ""
+      shift_left_action: "remove_manager:%admin_uuid%"
+    T:
+      type: EMERALD
+      name: "&aAdd Admin"
+      lore:
+        - "&a▸&7Managers: &f%landmark_admin_count%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fAdd a manager"
+      action: "add_manager"
+    S:
+      type: BARRIER
+      name: "&cBack"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fReturn to landmark management"
+      action: "return_landmark_manage"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

@@ -1,0 +1,49 @@
+config_version: 5
+
+pin_landmark_select:
+  title: "&a选择要置顶的地标"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#######P"
+  items:
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8描述"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8地标信息"
+        - "&a▸&7分类：%landmark_category%"
+        - "&a▸&7服务器：%landmark_server%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f选择这个地标"
+      action: "select_pin_landmark:%landmark_id%"
+    N:
+      type: ARROW
+      name: "&a上一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到上一页"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&a下一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到下一页"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

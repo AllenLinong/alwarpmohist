@@ -1,0 +1,334 @@
+config_version: 6
+
+# Main Menu - browse all landmarks
+# Menu icon formats:
+# 1. Vanilla item:
+#    type: BEACON
+# 2. Resource-pack CustomModelData:
+#    type: PAPER
+#    custom_model_data: 10001
+# 3. CraftEngine custom item (recommended):
+#    craftengine: "namespace:item_id"
+# 4. ItemsAdder custom item:
+#    itemsadder: "namespace:item_id"
+# 5. Oraxen custom item:
+#    oraxen: "item_id"
+# Backward-compatible formats:
+#    plugin_item: "ce:namespace:item_id"
+#    plugin_item: "ia:namespace:item_id"
+#    plugin_item: "oraxen:item_id"
+#    type: "ce:namespace:item_id"
+# Use normal ASCII colons ":" in item ids.
+main_menu:
+  # Title supports two forms:
+  #   String: one title for every mode, e.g.  title: "&aLandmarks"
+  #   Map: per-mode titles; keys match menu_mode:
+  #     title:
+  #       shape: "&aLandmarks"          # classic mode
+  #       shape2: "&aLandmark Categories"  # category mode
+  title:
+    shape: "&aLandmarks"
+    shape2: "&aLandmark Categories"
+  # ── Dual-mode main menu ──────────────────────────────────
+  # menu_mode picks which shape layout the main menu uses:
+  #   shape  = classic mode: the A area lists all landmarks (default).
+  #   shape2 = category mode: uses the shape2 layout below, the A area becomes
+  #            category buttons; clicking one (category_id) opens the main2
+  #            menu showing landmarks of that category.
+  menu_mode: shape
+  shape:
+    - "####W####"
+    - "#1234567#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#Q#FSC#P"
+  # Category mode layout (active when menu_mode: shape2):
+  # T/Y/U/I are category entry buttons; see each button's category_id in items.
+  shape2:
+    - "####W####"
+    - "#1234567#"
+    - "#T#Y#U#I#"
+    - "##S###C##"
+  items:
+    W:
+      type: BEACON
+      name: "&aMy Landmarks"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fView & manage your landmarks"
+      action: "open_gui:my_landmarks"
+    # Pinned slot button config:
+    # - The number of buttons with pin_slot: true in shape is the number of pinned slots.
+    # - pin_slot_id is the unique slot id; do not duplicate it when adding more slots.
+    # - Clicking an empty pinned slot opens the purchase menu; only confirm charges and saves.
+    # - cost is the price for this slot, duration_days starts counting from purchase success.
+    # - Expired pins are removed automatically and the slot becomes available again.
+    # - Occupied pinned slots use left click to teleport, right click to favorite, Shift+left to view reviews.
+    1:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #1"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      # Marks this button as a pinned slot; custom added pinned slots must set this to true.
+      pin_slot: true
+      # Unique pinned slot id; do not duplicate it when adding more slots.
+      pin_slot_id: 1
+      # Left click: empty slot opens purchase menu; occupied slot teleports to the landmark.
+      action: "pin_slot:%pin_slot%"
+      # Right click: occupied slot favorites/unfavorites the landmark; empty slot opens purchase menu.
+      right_action: "pin_slot_favorite:%pin_slot%"
+      # Shift+left click: occupied slot opens reviews; empty slot opens purchase menu.
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      # Price charged for this pinned slot. It is charged only after confirming purchase.
+      cost: 1000.0
+      # Pin duration in days, counted from successful purchase time.
+      duration_days: 7
+    2:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #2"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 2
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    3:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #3"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 3
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    4:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #4"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 4
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    5:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #5"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 5
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    6:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #6"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 6
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    7:
+      type: OAK_SIGN
+      name: "&6Pinned Slot #7"
+      lore:
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Status: %pin_status%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Expires: &e%pin_expires%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fBuy or use this slot"
+      pin_slot: true
+      pin_slot_id: 7
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8Description"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Category: %landmark_category%"
+        - "&a▸&7Visits: %landmark_visits%"
+        - "&a▸&7Owner: %landmark_owner%"
+        - "&a▸&7Created: %landmark_date%"
+        - "&a▸&7Expiration: %landmark_expiration%"
+        - "&a▸&7Rating: %landmark_rating%"
+        - "&a▸&7Favorite heat: %landmark_weekly%"
+        - "&a▸&7Price: %landmark_price%"
+        - "&a▸&7Server: %landmark_server%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fTeleport"
+        - "&7•&eRight click&a➤%favorite_action_en%"
+        - "&7•&bShift+Left click&a➤&fReviews"
+      action: "teleport:%landmark_id%"
+      right_action: "toggle_favorite:%landmark_id%"
+      shift_left_action: "view_reviews:%landmark_id%"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    Q:
+      type: COMPASS
+      name: "&aSearch"
+      lore:
+        - "&6▶ &8Search information"
+        - "&a▸&7Current search: &f%current_search%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSearch"
+        - "&7•&eRight click&a➤&fClear search"
+      action: "search"
+      right_action: "clear_search"
+    F:
+      type: BOOK
+      name: "&aFilter"
+      lore:
+        - "&6▶ &8Filter details"
+        - "&a▸&7Current: %current_filter%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSwitch"
+      action: "filter_toggle"
+    S:
+      type: NETHER_STAR
+      name: "&dFavorites"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fView bookmarked landmarks"
+      action: "open_gui:my_favorites"
+    C:
+      type: EMERALD
+      name: "&aCreate Landmark"
+      lore:
+        - "&6▶ &8Creation details"
+        - "&a▸&7Cost: %create_cost% %create_currency%"
+        - "&a▸&7Expiration: %create_expiration%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fEnter the name in chat"
+        - "&a▸&7No charge until you confirm."
+      action: "create_landmark_chat"
+    # ── Category mode buttons (used by the shape2 layout) ──
+    # category_id binds the button to a landmark category id (same ids as
+    # category_select.yml). Clicking opens main2 filtered to that category;
+    # use 0 to show all categories. %category_id% is replaced automatically.
+    T:
+      type: WHEAT
+      name: "&aFarms"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fShow landmarks in the Farms category"
+      category_id: 1
+      action: "open_category:main2:%category_id%"
+    Y:
+      type: CHEST
+      name: "&6Shops"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fShow landmarks in the Shops category"
+      category_id: 2
+      action: "open_category:main2:%category_id%"
+    U:
+      type: DIAMOND_SWORD
+      name: "&cArenas"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fShow landmarks in the Arenas category"
+      category_id: 3
+      action: "open_category:main2:%category_id%"
+    I:
+      type: BRICK
+      name: "&bBuilds"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fShow landmarks in the Builds category"
+      category_id: 4
+      action: "open_category:main2:%category_id%"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "
+
+# The category landmark list menu (main2) lives in its own main2.yml file.

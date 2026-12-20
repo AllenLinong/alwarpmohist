@@ -1,0 +1,384 @@
+config_version: 6
+
+# 主菜单 — 浏览全部地标
+#
+# 菜单图标写法：
+# 1. 原版物品：
+#    type: BEACON
+# 2. 资源包 CustomModelData：
+#    type: PAPER
+#    custom_model_data: 10001
+# 3. CraftEngine 自定义物品（推荐）：
+#    craftengine: "namespace:item_id"
+# 4. ItemsAdder 自定义物品：
+#    itemsadder: "namespace:item_id"
+# 5. Oraxen 自定义物品：
+#    oraxen: "item_id"
+# 兼容旧写法：
+#    plugin_item: "ce:namespace:item_id"
+#    plugin_item: "ia:namespace:item_id"
+#    plugin_item: "oraxen:item_id"
+#    type: "ce:namespace:item_id"
+# 注意：命名空间和物品ID之间必须使用英文半角冒号 ":"，不要使用中文全角冒号 "："。
+main_menu:
+  # 标题支持两种写法：
+  #   字符串：所有模式共用一个标题，如  title: "&a玩家地标"
+  #   映射：  按模式区分标题，键名与 menu_mode 对应：
+  #     title:
+  #       shape: "&a玩家地标"    # 经典模式
+  #       shape2: "&a地标分类"   # 分类模式
+  title:
+    shape: "&a玩家地标"
+    shape2: "&a地标分类"
+  # ── 主菜单双模式 ─────────────────────────────────────────
+  # menu_mode 选择主菜单使用哪套布局（也支持中文键名：菜单模式: shape2）：
+  #   shape  = 经典模式：A 区直接显示全部地标（默认）。
+  #   shape2 = 分类模式：使用下面的 shape2 布局，A 区换成分类按钮，
+  #            点击分类按钮（category_id）后进入 main2 菜单查看该分类的地标。
+  # 切换模式只需改这一行，两套布局共用同一个 items 按钮配置。
+  menu_mode: shape
+  shape:
+    - "####W####"
+    - "#1234567#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#Q#FSC#P"
+  # 分类模式布局（menu_mode: shape2 时生效）：
+  # T/Y/U/I 是分类入口按钮，具体绑定哪个分类看 items 里各自的 category_id。
+  shape2:
+    - "####W####"
+    - "#1234567#"
+    - "#T#Y#U#I#"
+    - "##S###C##"
+  items:
+    W:
+      type: BEACON
+      name: "&a我的地标"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看并管理你的地标"
+      action: "open_gui:my_landmarks"
+    # 置顶位按钮配置：
+    # - shape 里放多少个 pin_slot: true 的按钮，就有多少个置顶位。
+    # - pin_slot_id 是置顶槽唯一编号；后续新增更多槽位时不要重复。
+    # - 玩家点击空置顶位后进入购买界面；确认购买才会扣费并保存。
+    # - cost 是购买这个置顶位的费用，duration_days 是从购买成功开始计算的置顶天数。
+    # - 到期后会自动释放该位置，其他玩家可再次购买。
+    # - 已有置顶地标时，左键传送，右键收藏/取消收藏，Shift+左键查看评论。
+    1:
+      type: OAK_SIGN
+      name: "&6置顶位 #1"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      # 标记这个按钮是置顶槽；自定义新增置顶槽时必须为 true。
+      pin_slot: true
+      # 置顶槽唯一编号；新增更多槽位时不要和其他槽重复。
+      pin_slot_id: 1
+      # 左键动作：空槽打开购买界面；已置顶时传送到该地标。
+      action: "pin_slot:%pin_slot%"
+      # 右键动作：已置顶时收藏/取消收藏该地标；空槽会打开购买界面。
+      right_action: "pin_slot_favorite:%pin_slot%"
+      # Shift+左键动作：已置顶时查看评论；空槽会打开购买界面。
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      # 购买这个置顶位需要支付的金币，确认购买时才扣费。
+      cost: 1000.0
+      # 置顶持续天数，从确认购买成功那一刻开始计算。
+      duration_days: 7
+    2:
+      type: OAK_SIGN
+      name: "&6置顶位 #2"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 2
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    3:
+      type: OAK_SIGN
+      name: "&6置顶位 #3"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 3
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    4:
+      type: OAK_SIGN
+      name: "&6置顶位 #4"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 4
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    5:
+      type: OAK_SIGN
+      name: "&6置顶位 #5"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 5
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    6:
+      type: OAK_SIGN
+      name: "&6置顶位 #6"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 6
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    7:
+      type: OAK_SIGN
+      name: "&6置顶位 #7"
+      lore:
+        - "&6▶ &8地标信息"
+        - "&a▸&7状态：%pin_status%"
+        - "&a▸&7费用：&6%pin_cost% 金币"
+        - "&a▸&7时长：&e%pin_days% 天"
+        - "&a▸&7到期：&e%pin_expires%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f购买或使用此置顶位"
+      pin_slot: true
+      pin_slot_id: 7
+      action: "pin_slot:%pin_slot%"
+      right_action: "pin_slot_favorite:%pin_slot%"
+      shift_left_action: "pin_slot_reviews:%pin_slot%"
+      cost: 1000.0
+      duration_days: 7
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8描述"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8地标信息"
+        - "&a▸&7地标类型：%landmark_category%"
+        - "&a▸&7访问流量：%landmark_visits% &7次"
+        - "&a▸&7创建玩家：%landmark_owner%"
+        - "&a▸&7创建日期：%landmark_date%"
+        - "&a▸&7到期日期：%landmark_expiration%"
+        - "&a▸&7地标评分：%landmark_rating%"
+        - "&a▸&7收藏热度：%landmark_weekly%"
+        - "&a▸&7传送价格：%landmark_price%"
+        - "&a▸&7所在服区：%landmark_server%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f传送"
+        - "&7•&e鼠标右键&a➤%favorite_action%"
+        - "&7•&bShift+左键&a➤&f查看评论"
+      action: "teleport:%landmark_id%"
+      right_action: "toggle_favorite:%landmark_id%"
+      shift_left_action: "view_reviews:%landmark_id%"
+    N:
+      type: ARROW
+      name: "&a上一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到上一页"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&a下一页 (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8分页信息"
+        - "&a▸&7当前：%current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f翻到下一页"
+      action: "next_page"
+    Q:
+      type: COMPASS
+      name: "&a搜索"
+      lore:
+        - "&6▶ &8搜索信息"
+        - "&a▸&7当前搜索：&f%current_search%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f搜索"
+        - "&7•&e鼠标右键&a➤&f清除搜索"
+      action: "search"
+      right_action: "clear_search"
+    F:
+      type: BOOK
+      name: "&a分类切换"
+      lore:
+        - "&6▶ &8筛选信息"
+        - "&a▸&7当前：%current_filter%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f切换分类"
+      action: "filter_toggle"
+    S:
+      type: NETHER_STAR
+      name: "&d收藏地标"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看已收藏的地标"
+      action: "open_gui:my_favorites"
+    C:
+      type: EMERALD
+      name: "&a创建地标"
+      lore:
+        - "&6▶ &8创建信息"
+        - "&a▸&7费用：%create_cost% %create_currency%"
+        - "&a▸&7到期时间：%create_expiration%"
+        - ""
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f在聊天栏输入地标名称"
+        - "&a▸&7确认创建后才扣费。"
+      action: "create_landmark_chat"
+    # ── 分类模式按钮（shape2 布局使用）──────────────────────
+    # category_id 指定按钮对应的地标分类ID（与 category_select.yml 里的分类ID一致）。
+    # 点击后打开 main2 菜单，并自动只显示该分类的地标；分类ID填 0 表示全部分类。
+    # %category_id% 会被自动替换成按钮的 category_id。
+    # 需要更多分类入口时，在 shape2 里加新字符并在 items 里配置即可。
+    T:
+      type: WHEAT
+      name: "&a农场"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看「农场」分类的地标"
+      category_id: 1
+      action: "open_category:main2:%category_id%"
+    Y:
+      type: CHEST
+      name: "&6商店"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看「商店」分类的地标"
+      category_id: 2
+      action: "open_category:main2:%category_id%"
+    U:
+      type: DIAMOND_SWORD
+      name: "&c竞技场"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看「竞技场」分类的地标"
+      category_id: 3
+      action: "open_category:main2:%category_id%"
+    I:
+      type: BRICK
+      name: "&b建筑"
+      lore:
+        - "&6▶ &8操作"
+        - "&7•&a鼠标左键&a➤&f查看「建筑」分类的地标"
+      category_id: 4
+      action: "open_category:main2:%category_id%"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "
+
+# 分类地标列表菜单（main2）已拆分到独立的 main2.yml 文件。
+
+# ── 自定义按钮简易教程 ─────────────────────────────────────
+# 1. 在 shape 里放一个新的单字符，例如 X；再在 items 下添加 X: 配置。
+# 2. 旧字段点击类型：
+#    action = 左键
+#    right_action = 右键
+#    shift_left_action = Shift+左键
+#    shift_right_action = Shift+右键
+# 3. 单独播放音效：
+#    action: "sound:BLOCK_NOTE_BLOCK_PLING-1-2"
+#    格式为 sound:音效名-音量-音调
+# 4. 如果一个点击要同时播放音效并执行原功能，用 triggers：
+#    triggers:
+#      left:
+#        - "sound:BLOCK_NOTE_BLOCK_PLING-1-2"
+#        - "action: open_gui:my_landmarks"
+# 5. 常用动作：
+#    action: open_gui:菜单名        打开 ALwarp 菜单
+#    command: spawn                玩家执行命令
+#    console: give %player_name% diamond 1  控制台执行命令
+#    message: &a操作成功            给玩家发送消息
+#    close                         关闭菜单（关闭后自动停 1t 再执行后续动作）
+#    delay: 2t                     延迟后再执行后续动作；t=tick，20t=1秒；支持 2t、1s、500ms；不写单位默认秒
+#
+# 6. 完整示例：添加一个 X 按钮，先关闭 ALwarp 菜单，再延迟打开 TrMenu 的 mine 菜单。
+#    先把上方 shape 中一个空位字符改成 X，例如：
+#      - "N#Q#FSXP"
+#    然后在 items 下添加：
+#    X:
+#      type: CHEST
+#      name: "&a打开 TrMenu 菜单"
+#      lore:
+#        - "&7左键：打开 mine 菜单"
+#        - "&7右键：控制台打开 mine 菜单"
+#      triggers:
+#        left:
+#          - "close"
+#          - "delay: 2t"
+#          - "sound:BLOCK_NOTE_BLOCK_PLING-1-2"
+#          - "command: trmenu open mine"
+#        right:
+#          - "close"
+#          - "delay: 2t"
+#          - "sound:ENTITY_EXPERIENCE_ORB_PICKUP-1-1"
+#          - "console: trmenu open mine %player_name%"
+#    注意：open: 菜单名 只打开 ALwarp 自己的 menus 目录菜单，不会打开其他插件菜单。
+#    从 1.4.4 起 close 执行后自动停 1t，所以 "close" + "delay: 2t" 实际共等 3t。
+#    要打开其他插件的菜单（如 TrMenu），务必先写 "close" 关闭 ALwarp 界面再执行打开命令。

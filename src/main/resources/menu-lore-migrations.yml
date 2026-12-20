@@ -1,0 +1,2834 @@
+# Known old defaults only. Updated lore is always read from menus/ or menus_en/.
+# Variants are checked in order; keep old lore and its matching action bindings.
+menus:
+  admin_landmarks:
+    v1:
+      admin_landmarks:
+        items:
+          Q:
+            lore:
+              - "&f当前搜索：%current_search%"
+              - "&a左键 搜索"
+              - "&e右键 清除搜索"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      admin_landmarks:
+        items:
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - '&a点击切换分类'
+            action: filter_toggle
+    v3:
+      admin_landmarks:
+        items:
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换分类'
+            action: filter_toggle
+    v5:
+      admin_landmarks:
+        items:
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_admins:
+    v1:
+      landmark_admins:
+        items:
+          A:
+            lore:
+            - '&f(%admin_role%)'
+            - '&fShift+左键 删除'
+            action: ''
+            shift_left_action: remove_manager:%admin_uuid%
+          T:
+            lore:
+            - '&f点击添加新管理员'
+            action: add_manager
+          S:
+            lore:
+            - '&f返回地标管理'
+            action: return_landmark_manage
+    v3:
+      landmark_admins:
+        items:
+          A:
+            lore:
+            - '&f(%admin_role%)'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&bShift+左键&a➤&f移除'
+            action: ''
+            shift_left_action: remove_manager:%admin_uuid%
+    v5:
+      landmark_admins:
+        items:
+          T:
+            type: EMERALD
+            name: "&a添加管理员"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f添加新管理员"
+            action: "add_manager"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_blacklist:
+    v1:
+      landmark_blacklist:
+        items:
+          A:
+            lore:
+            - '&fShift+左键 删除'
+            action: ''
+            shift_left_action: remove_blacklist:%blacklist_uuid%
+          T:
+            lore:
+            - '&f点击添加新黑名单玩家'
+            action: add_blacklist
+          S:
+            lore:
+            - '&f返回地标管理'
+            action: return_landmark_manage
+    v5:
+      landmark_blacklist:
+        items:
+          T:
+            type: REDSTONE
+            name: "&c添加黑名单"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f添加新黑名单玩家"
+            action: "add_blacklist"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_color_select:
+    v1:
+      landmark_color_select:
+        items:
+          A:
+            lore:
+            - '&f目标：%color_target%'
+            - '&f预览：%color_sample%'
+            - '&f权限：%color_permission%'
+            - '%color_purchase_price%'
+            - '%color_purchase_hint%'
+            - '&a点击使用此颜色'
+            action: select_landmark_color:%color_id%
+            shift_right_action: buy_landmark_color:%color_id%
+          C:
+            lore:
+            - '&f目标：%color_target%'
+            - '&f当前字体：%color_bold_status%'
+            - '&f权限：%color_bold_permission%'
+            - '%color_bold_purchase_price%'
+            - '%color_bold_purchase_hint%'
+            - '&a点击切换'
+            action: toggle_landmark_text_bold
+            shift_right_action: buy_landmark_bold
+          Q:
+            lore:
+            - '&7清除自定义颜色和加粗'
+            - '&a点击使用插件默认颜色'
+            action: clear_landmark_color
+          X:
+            lore:
+            - '&f返回地标管理'
+            action: return_landmark_manage
+    v3:
+      landmark_color_select:
+        items:
+          A:
+            lore:
+            - '&f目标：%color_target%'
+            - '&f预览：%color_sample%'
+            - '&f权限：%color_permission%'
+            - '%color_purchase_price%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f使用此颜色'
+            - '%color_purchase_hint%'
+            action: select_landmark_color:%color_id%
+            shift_right_action: buy_landmark_color:%color_id%
+          C:
+            lore:
+            - '&f目标：%color_target%'
+            - '&f当前字体：%color_bold_status%'
+            - '&f权限：%color_bold_permission%'
+            - '%color_bold_purchase_price%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换'
+            - '%color_bold_purchase_hint%'
+            action: toggle_landmark_text_bold
+            shift_right_action: buy_landmark_bold
+          Q:
+            lore:
+            - '&7清除自定义颜色和加粗'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f使用插件默认颜色'
+            action: clear_landmark_color
+          P:
+            lore:
+            - '&f当前：%current_page%/%total_pages%'
+            action: prev_page
+          N:
+            lore:
+            - '&f当前：%current_page%/%total_pages%'
+            action: next_page
+    v4:
+      landmark_color_select:
+        items:
+          P:
+            lore:
+            - '&6▶ &8分页信息'
+            - '&a▸&7当前：%current_page%/%total_pages%'
+            action: prev_page
+          N:
+            lore:
+            - '&6▶ &8分页信息'
+            - '&a▸&7当前：%current_page%/%total_pages%'
+            action: next_page
+  landmark_manage:
+    v1:
+      landmark_manage:
+        items:
+          R:
+            lore:
+              - "&7续费次数：&f%renewal_periods%（%renewal_days% 天）"
+              - "&7续费总价：&6%renewal_total_cost% %renewal_currency%"
+              - ""
+              - "&eShift + 左键 &7| &f加 %renewal_period_days% 天"
+              - "&eShift + 右键 &7| &f减 %renewal_period_days% 天"
+              - "&8选择不扣费，确认保存时结算。"
+            shift_left_action: "increase_landmark_renewal"
+            shift_right_action: "decrease_landmark_renewal"
+          Z:
+            lore:
+              - "&7服务器：&f%landmark_server%"
+              - "&7世界：&f%landmark_world%"
+              - "&7坐标：&f%landmark_location%"
+              - ""
+              - "&e左键 &7| &f设为你的当前位置"
+            action: "set_location"
+          A:
+            lore:
+              - "&7当前名称："
+              - "%landmark_name%"
+              - ""
+              - "&e左键 &7| &f修改名称"
+              - "&e右键 &7| &f设置名称颜色"
+            action: "set_name"
+            right_action: "open_landmark_color:name"
+          S:
+            lore:
+              - "&e左键 &7| &f查看或管理地标管理员"
+            action: "open_admin_interface"
+          W:
+            lore:
+              - "&e左键 &7| &f使用手持物品作为图标"
+              - "&e右键：恢复服务器默认图标"
+            action: "set_icon"
+            right_action: "reset_icon"
+          O:
+            lore:
+              - "&7可见性：&f%landmark_private%"
+              - ""
+              - "&e左键 &7| &f切换公开或私有"
+              - "&8保存为私有后，会清空该地标的收藏。"
+            action: "toggle_private"
+          B:
+            lore:
+              - "&7当前描述："
+              - "%landmark_description%"
+              - ""
+              - "&e左键 &7| &f修改描述"
+              - "&e右键 &7| &f设置描述颜色"
+            action: "set_description"
+            right_action: "open_landmark_color:description"
+          C:
+            lore:
+              - "&7当前分类：&f%landmark_category%"
+              - ""
+              - "&e左键 &7| &f选择分类"
+            action: "set_category"
+          D:
+            lore:
+              - "&7传送费用：%landmark_price%"
+              - ""
+              - "&e左键 &7| &f修改传送费用"
+            action: "set_price"
+          E:
+            lore:
+              - "&c删除后无法恢复。"
+              - ""
+              - "&e左键 &7| &f发起删除确认"
+            action: "delete_landmark"
+          H:
+            lore:
+              - "&7黑名单玩家无法传送、收藏或评论。"
+              - ""
+              - "&e左键 &7| &f管理黑名单"
+            action: "open_blacklist_interface"
+          Q:
+            lore:
+              - "%landmark_expiration_status%"
+              - "%landmark_expiration_detail%"
+              - ""
+              - "&e左键 &7| &f保存地标修改"
+            action: "save_landmark"
+          X:
+            lore:
+              - "&e左键 &7| &f返回我的地标"
+              - "&8返回时不保存或扣费。"
+            action: "open_gui:my_landmarks"
+    v2:
+      landmark_manage:
+        items:
+          R:
+            lore:
+            - '&6➥ &8续费信息'
+            - '&a▸ &7续费次数：&f%renewal_periods%（%renewal_days% 天）'
+            - '&a▸ &7续费总价：&6%renewal_total_cost% %renewal_currency%'
+            - ''
+            - '&6➥ &8功能说明'
+            - '&a▸ &7选择不扣费，确认保存时结算。'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &aShift + 鼠标左键 &a➤ &f加 %renewal_period_days% 天'
+            - '&7▪ &eShift + 鼠标右键 &a➤ &f减 %renewal_period_days% 天'
+            shift_left_action: increase_landmark_renewal
+            shift_right_action: decrease_landmark_renewal
+          Z:
+            lore:
+            - '&6➥ &8传送点信息'
+            - '&a▸ &7服务器：&f%landmark_server%'
+            - '&a▸ &7世界：&f%landmark_world%'
+            - '&a▸ &7坐标：&f%landmark_location%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f设为你的当前位置'
+            action: set_location
+          A:
+            lore:
+            - '&6➥ &8当前名称'
+            - '&a▸ %landmark_name%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f修改名称'
+            - '&7▪ &e鼠标右键 &a➤ &f设置名称颜色'
+            action: set_name
+            right_action: open_landmark_color:name
+          S:
+            lore:
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f查看或管理地标管理员'
+            action: open_admin_interface
+          W:
+            lore:
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f使用手持物品作为图标'
+            - '&7▪ &e鼠标右键 &a➤ &f恢复服务器默认图标'
+            action: set_icon
+            right_action: reset_icon
+          O:
+            lore:
+            - '&6➥ &8公开状态'
+            - '&a▸ &7可见性：&f%landmark_private%'
+            - ''
+            - '&6➥ &8功能说明'
+            - '&a▸ &7保存为私有后，会清空该地标的收藏。'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f切换公开或私有'
+            action: toggle_private
+          B:
+            lore:
+            - '&6➥ &8当前描述'
+            - '&a▸ %landmark_description%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f修改描述'
+            - '&7▪ &e鼠标右键 &a➤ &f设置描述颜色'
+            action: set_description
+            right_action: open_landmark_color:description
+          C:
+            lore:
+            - '&6➥ &8分类信息'
+            - '&a▸ &7当前分类：&f%landmark_category%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f选择分类'
+            action: set_category
+          D:
+            lore:
+            - '&6➥ &8费用信息'
+            - '&a▸ &7传送费用：%landmark_price%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f修改传送费用'
+            action: set_price
+          E:
+            lore:
+            - '&6➥ &8注意事项'
+            - '&a▸ &c删除后无法恢复。'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f发起删除确认'
+            action: delete_landmark
+          H:
+            lore:
+            - '&6➥ &8功能说明'
+            - '&a▸ &7黑名单玩家无法传送、收藏或评论。'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f管理黑名单'
+            action: open_blacklist_interface
+          Q:
+            lore:
+            - '&6➥ &8地标期限'
+            - '&a▸ %landmark_expiration_status%'
+            - '&a▸ %landmark_expiration_detail%'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f保存地标修改'
+            action: save_landmark
+          X:
+            lore:
+            - '&6➥ &8功能说明'
+            - '&a▸ &7返回时不保存或扣费。'
+            - ''
+            - '&6➥ &8操作'
+            - '&7▪ &a鼠标左键 &a➤ &f返回我的地标'
+            action: open_gui:my_landmarks
+    v3:
+      landmark_manage:
+        items:
+          R:
+            lore:
+            - '&6▶ &8续费信息'
+            - '&a▸ &7续费次数：&f%renewal_periods%（%renewal_days% 天）'
+            - '&a▸ &7续费总价：&6%renewal_total_cost% %renewal_currency%'
+            - ''
+            - '&6▶ &8功能说明'
+            - '&a▸ &7选择不扣费，确认保存时结算。'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&bShift+左键&a➤&f加 %renewal_period_days% 天'
+            - '&7•&bShift+右键&a➤&f减 %renewal_period_days% 天'
+            - '&7•&e鼠标右键&a➤&f清空本次续费'
+            right_action: clear_landmark_renewal
+            shift_left_action: increase_landmark_renewal
+            shift_right_action: decrease_landmark_renewal
+          Z:
+            lore:
+            - '&6▶ &8传送点信息'
+            - '&a▸ &7服务器：&f%landmark_server%'
+            - '&a▸ &7世界：&f%landmark_world%'
+            - '&a▸ &7坐标：&f%landmark_location%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f设为你的当前位置'
+            action: set_location
+          A:
+            lore:
+            - '&6▶ &8当前名称'
+            - '&a▸ %landmark_name%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f修改名称'
+            - '&7•&e鼠标右键&a➤&f设置名称颜色'
+            action: set_name
+            right_action: open_landmark_color:name
+          O:
+            lore:
+            - '&6▶ &8公开状态'
+            - '&a▸ &7可见性：&f%landmark_private%'
+            - ''
+            - '&6▶ &8功能说明'
+            - '&a▸ &7保存为私有后，会清空该地标的收藏。'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换公开或私有'
+            action: toggle_private
+          B:
+            lore:
+            - '&6▶ &8当前描述'
+            - '&a▸ %landmark_description%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f修改描述'
+            - '&7•&e鼠标右键&a➤&f设置描述颜色'
+            action: set_description
+            right_action: open_landmark_color:description
+          C:
+            lore:
+            - '&6▶ &8分类信息'
+            - '&a▸ &7当前分类：&f%landmark_category%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f选择分类'
+            action: set_category
+          D:
+            lore:
+            - '&6▶ &8费用信息'
+            - '&a▸ &7传送费用：%landmark_price%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f修改传送费用'
+            action: set_price
+          E:
+            lore:
+            - '&6▶ &8注意事项'
+            - '&a▸ &c删除后无法恢复。'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f发起删除确认'
+            action: delete_landmark
+          H:
+            lore:
+            - '&6▶ &8功能说明'
+            - '&a▸ &7黑名单玩家无法传送、收藏或评论。'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f管理黑名单'
+            action: open_blacklist_interface
+          Q:
+            lore:
+            - '&6▶ &8地标期限'
+            - '&a▸ %landmark_expiration_status%'
+            - '&a▸ %landmark_expiration_detail%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f保存地标修改'
+            action: save_landmark
+          X:
+            lore:
+            - '&6▶ &8功能说明'
+            - '&a▸ &7返回时不保存或扣费。'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f返回我的地标'
+            action: open_gui:my_landmarks
+    v147:
+      # 地标管理 — 编辑单个地标的属性
+      # 标题映射：shape = 拥有者/管理员布局的标题，admin_shape = 地标管理员（他人地标）布局的标题。
+      # 也兼容旧写法：title: "&a地标管理" + admin_title: "&a他人地标管理"。
+      landmark_manage:
+        title:
+          shape: "&a地标管理"
+          admin_shape: "&a他人地标管理"
+        shape:
+          - "####Z####"
+          - "#A#S#W#O#"
+          - "#B#C#D#E#"
+          - "H###Q###X"
+        admin_shape:
+          - "####Z####"
+          - "#A##W##O#"
+          - "#B##C##D#"
+          - "####Q###X"
+        items:
+          Z:
+            type: ENDER_PEARL
+            name: "&a设置传送点"
+            lore:
+              - "&f当前服务器：%landmark_server%"
+              - "&f当前坐标点：%landmark_location%"
+              - "&f当前世界类型：%landmark_world%"
+              - "&a点击设置为你当前所在位置"
+            action: "set_location"
+          A:
+            type: NAME_TAG
+            name: "&a设置地标名称"
+            lore:
+              - "&f当前名字："
+              - "%landmark_name%"
+              - "&a左键 修改名称"
+              - "&e右键 设置名称颜色"
+            action: "set_name"
+            right_action: "open_landmark_color:name"
+          S:
+            type: PLAYER_HEAD
+            name: "&a管理员列表"
+            lore:
+              - "&a点击管理管理员"
+              - "&a添加或删除管理员后"
+              - "&a必须返回主界面保存"
+            action: "open_admin_interface"
+          W:
+            type: ITEM_FRAME
+            name: "&a设置地标图标"
+            lore:
+              - "&a左键：手持物品后设置"
+              - "&e右键：恢复服务器默认图标"
+            action: "set_icon"
+            right_action: "reset_icon"
+          O:
+            type: OAK_DOOR
+            name: "&a私有设置"
+            lore:
+              - "&f当前：%landmark_private%"
+              - "&7私有后仅拥有者、地标管理员和OP可见"
+              - "&7开启私有会清空此地标的所有收藏"
+              - "&a点击切换"
+            action: "toggle_private"
+          B:
+            type: PAPER
+            name: "&a设置地标描述"
+            lore:
+              - "&f当前描述："
+              - "%landmark_description%"
+              - "&a左键 修改描述"
+              - "&e右键 设置描述颜色"
+            action: "set_description"
+            right_action: "open_landmark_color:description"
+          C:
+            type: BOOKSHELF
+            name: "&a设置地标分类"
+            lore:
+              - "&f当前：%landmark_category%"
+              - "&a点击切换分类"
+            action: "set_category"
+          D:
+            type: GOLD_INGOT
+            name: "&a设置传送费用"
+            lore:
+              - "&f当前：%landmark_price%"
+              - "&a点击修改价格"
+            action: "set_price"
+          E:
+            type: RED_WOOL
+            name: "&c删除地标"
+            lore:
+              - "&c点击删除此地标"
+              - "&c此操作不可撤销！"
+            action: "delete_landmark"
+          H:
+            type: BLACK_BANNER
+            name: "&c黑名单"
+            lore:
+              - "&f点击管理此地标的黑名单"
+              - "&7黑名单玩家无法传送、收藏或评论"
+            action: "open_blacklist_interface"
+          Q:
+            type: GREEN_WOOL
+            name: "&a确认保存"
+            lore:
+              - "&a点击保存所有修改"
+              - "%landmark_expiration_status%"
+              - "%landmark_expiration_detail%"
+            action: "save_landmark"
+          X:
+            type: BARRIER
+            name: "&c取消"
+            lore:
+              - "&f返回我的地标"
+            action: "open_gui:my_landmarks"
+          "#":
+            type: BLACK_STAINED_GLASS_PANE
+            name: " "
+    v5:
+      landmark_manage:
+        items:
+          S:
+            type: PLAYER_HEAD
+            name: "&a管理员列表"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f查看或管理地标管理员"
+            action: "open_admin_interface"
+          W:
+            type: ITEM_FRAME
+            name: "&a设置地标图标"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f使用手持物品作为图标"
+              - "&7•&e鼠标右键&a➤&f恢复服务器默认图标"
+            action: "set_icon"
+            right_action: "reset_icon"
+          H:
+            type: BLACK_BANNER
+            name: "&c黑名单"
+            lore:
+              - "&6▶ &8功能说明"
+              - "&a▸&7黑名单玩家无法传送、收藏或评论。"
+              - ""
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f管理黑名单"
+            action: "open_blacklist_interface"
+          X:
+            type: BARRIER
+            name: "&c取消"
+            lore:
+              - "&6▶ &8功能说明"
+              - "&a▸&7返回时不保存或扣费。"
+              - ""
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f返回我的地标"
+            action: "open_gui:my_landmarks"
+    v6:
+      landmark_manage:
+        items:
+          W:
+            lore:
+              - "&a手持物品后点击设置"
+            action: "set_icon"
+  landmark_reviews:
+    v1:
+      landmark_reviews:
+        items:
+          B:
+            lore:
+            - '&a点击为这个地标评分与评价'
+            action: rate_current_landmark
+    v3:
+      landmark_reviews:
+        items:
+          W:
+            lore:
+            - '&f拥有者：&e%landmark_owner%'
+            - '&f分类：&e%landmark_category%'
+            - '&f描述'
+            - '&a%landmark_description%'
+            - '&f综合评分：&e%landmark_rating%'
+            - '&f评价数：&e%rating_count%'
+          A:
+            lore:
+            - '&f评分：%review_score%'
+            - '&f评价：'
+            - '%review_comment%'
+            - ''
+            - '&f日期：%review_date%'
+            - '&f时间：%review_time%'
+            - '%review_report_hint%'
+          S:
+            lore:
+            - '&f评分：%own_review_score%'
+            - '&f评价：'
+            - '%own_review_comment%'
+            - '&f日期：%own_review_date%'
+            - '&f时间：%own_review_time%'
+            - ''
+            - '%own_review_delete_hint%'
+            - '%own_review_delete_note%'
+            shift_left_action: delete_own_review
+    v5:
+      landmark_reviews:
+        items:
+          F:
+            type: BOOK
+            name: "&a返回主菜单"
+            action: "open_gui:main_menu"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+  main:
+    v1:
+      main_menu:
+        items:
+          Q:
+            lore:
+              - "&f当前搜索：%current_search%"
+              - "&a左键 搜索"
+              - "&e右键 清除搜索"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      main_menu:
+        items:
+          W:
+            lore:
+            - '&f点击查看并管理你的地标'
+            action: open_gui:my_landmarks
+          1:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          2:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          3:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          4:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          5:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          6:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          7:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - '&a点击购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - '&a点击切换分类'
+            action: filter_toggle
+          S:
+            lore:
+            - '&f点击查看已收藏的地标'
+            action: open_gui:my_favorites
+          C:
+            lore:
+            - '&a点击创建新地标'
+            - '&f费用：%create_cost% %create_currency%'
+            - '&f到期时间：%create_expiration%'
+            action: create_landmark_chat
+          T:
+            lore:
+            - '&f点击查看「农场」分类的地标'
+            action: open_category:main2:%category_id%
+          Y:
+            lore:
+            - '&f点击查看「商店」分类的地标'
+            action: open_category:main2:%category_id%
+          U:
+            lore:
+            - '&f点击查看「竞技场」分类的地标'
+            action: open_category:main2:%category_id%
+          I:
+            lore:
+            - '&f点击查看「建筑」分类的地标'
+            action: open_category:main2:%category_id%
+    v3:
+      main_menu:
+        items:
+          1:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          2:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          3:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          4:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          5:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          6:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          7:
+            lore:
+            - '&f状态：%pin_status%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&f到期：&e%pin_expires%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f购买或使用此置顶位'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换分类'
+            action: filter_toggle
+          C:
+            lore:
+            - '&f费用：%create_cost% %create_currency%'
+            - '&f到期时间：%create_expiration%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f创建新地标'
+            action: create_landmark_chat
+    v5:
+      main_menu:
+        items:
+          C:
+            lore:
+              - "&6▶ &8创建信息"
+              - "&a▸&7费用：%create_cost% %create_currency%"
+              - "&a▸&7到期时间：%create_expiration%"
+              - ""
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f创建新地标"
+            action: "create_landmark_chat"
+          W:
+            type: BEACON
+            name: "&a我的地标"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f查看并管理你的地标"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+    v6:
+      main_menu:
+        items:
+          C:
+            lore:
+              - "&a点击创建新地标"
+              - "&f费用：%create_cost% 金币"
+              - "&f到期时间：%create_expiration%"
+            action: "create_landmark_chat"
+  main2:
+    v1:
+      main2:
+        items:
+          Q:
+            lore:
+              - "&f当前搜索：%current_search%"
+              - "&a左键 搜索"
+              - "&e右键 清除搜索"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      main2:
+        items:
+          W:
+            lore:
+            - '&f点击查看并管理你的地标'
+            action: open_gui:my_landmarks
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - '&a点击切换分类'
+            action: filter_toggle
+          S:
+            lore:
+            - '&f点击查看已收藏的地标'
+            action: open_gui:my_favorites
+          C:
+            lore:
+            - '&a点击创建新地标'
+            - '&f费用：%create_cost% %create_currency%'
+            - '&f到期时间：%create_expiration%'
+            action: create_landmark_chat
+    v3:
+      main2:
+        items:
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换分类'
+            action: filter_toggle
+          C:
+            lore:
+            - '&f费用：%create_cost% %create_currency%'
+            - '&f到期时间：%create_expiration%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f创建新地标'
+            action: create_landmark_chat
+    v5:
+      main2:
+        items:
+          C:
+            lore:
+              - "&6▶ &8创建信息"
+              - "&a▸&7费用：%create_cost% %create_currency%"
+              - "&a▸&7到期时间：%create_expiration%"
+              - ""
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f创建新地标"
+            action: "create_landmark_chat"
+          W:
+            type: BEACON
+            name: "&a我的地标"
+            lore:
+              - "&6▶ &8操作"
+              - "&7•&a鼠标左键&a➤&f查看并管理你的地标"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+    v6:
+      main2:
+        items:
+          C:
+            lore:
+              - "&a点击创建新地标"
+              - "&f费用：%create_cost% 金币"
+              - "&f到期时间：%create_expiration%"
+            action: "create_landmark_chat"
+  my_favorites:
+    v1:
+      my_favorites:
+        items:
+          Q:
+            lore:
+              - "&f当前搜索：%current_search%"
+              - "&a左键 搜索"
+              - "&e右键 清除搜索"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      my_favorites:
+        items:
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - '&a点击切换分类'
+            action: filter_toggle
+    v3:
+      my_favorites:
+        items:
+          F:
+            lore:
+            - '&f当前：%current_filter%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f切换分类'
+            action: filter_toggle
+    v5:
+      my_favorites:
+        items:
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+          S:
+            type: NETHER_STAR
+            name: "&a返回主菜单"
+            action: "open_gui:main_menu"
+  my_landmarks:
+    v1:
+      my_landmarks:
+        items:
+          S:
+            lore:
+            - '&a点击查看你拥有管理权限的地标'
+            action: open_gui:managed_landmarks
+          Q:
+            lore:
+            - '&f税前收入：&6%pending_income% 金币'
+            - '&f税率：&e%income_tax_rate%%'
+            - '&f税后收入：&6%claimable_income% 金币'
+            - '&a点击领取'
+            action: claim_income
+    v3:
+      my_landmarks:
+        items:
+          Q:
+            lore:
+            - '&f税前收入：&6%pending_income% 金币'
+            - '&f税率：&e%income_tax_rate%%'
+            - '&f税后收入：&6%claimable_income% 金币'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f领取'
+            action: claim_income
+    v5:
+      my_landmarks:
+        items:
+          F:
+            type: BOOK
+            name: "&a返回主菜单"
+            action: "open_gui:main_menu"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+    v6:
+      my_landmarks:
+        items:
+          A:
+            lore:
+            - '&6▶ &8描述'
+            - '&a%landmark_description%'
+            - ''
+            - '&6▶ &8地标信息'
+            - '&a▸&7创建玩家：%landmark_owner%'
+            - '&a▸&7地标类型：%landmark_category%'
+            - '&a▸&7访问流量：%landmark_visits% &7次'
+            - '&a▸&7传送价格：%landmark_price%'
+            - '&a▸&7公开状态：%landmark_private%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f传送'
+            - '&7•&e鼠标右键&a➤&f管理地标'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+  pin_landmark_select:
+    v1:
+      pin_landmark_select:
+        items:
+          A:
+            lore:
+            - '&f描述'
+            - '&a%landmark_description%'
+            - ''
+            - '&f分类：%landmark_category%'
+            - '&f服务器：%landmark_server%'
+            - '&a点击选择这个地标'
+            action: select_pin_landmark:%landmark_id%
+    v3:
+      pin_landmark_select:
+        items:
+          A:
+            lore:
+            - '&f描述'
+            - '&a%landmark_description%'
+            - ''
+            - '&f分类：%landmark_category%'
+            - '&f服务器：%landmark_server%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f选择这个地标'
+            action: select_pin_landmark:%landmark_id%
+    v5:
+      pin_landmark_select:
+        items:
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+  pin_purchase:
+    v1:
+      pin_purchase:
+        items:
+          A:
+            lore:
+            - '&f置顶位：&e#%pin_slot%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - ''
+            - '&a点击选择自己的地标'
+            action: open_pin_landmark_select
+          B:
+            lore:
+            - '&f选择地标：&e%pin_selected_landmark%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&a点击确认后才会扣费'
+            action: confirm_pin_purchase
+    v3:
+      pin_purchase:
+        items:
+          A:
+            lore:
+            - '&f置顶位：&e#%pin_slot%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f选择自己的地标'
+            action: open_pin_landmark_select
+          B:
+            lore:
+            - '&f选择地标：&e%pin_selected_landmark%'
+            - '&f费用：&6%pin_cost% 金币'
+            - '&f时长：&e%pin_days% 天'
+            - '&7确认购买后才会扣费'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f确认购买'
+            action: confirm_pin_purchase
+          C:
+            lore:
+            - '&7不扣费，不保存'
+            action: cancel_pin_purchase
+    v4:
+      pin_purchase:
+        items:
+          C:
+            lore:
+            - '&6▶ &8功能说明'
+            - '&a▸&7不扣费，不保存'
+            action: cancel_pin_purchase
+  managed_landmarks:
+    v5:
+      managed_landmarks:
+        items:
+          F:
+            type: BOOK
+            name: "&a返回我的地标"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&a上一页 (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&a下一页 (%current_page%/%total_pages%)"
+            action: "next_page"
+    v6:
+      managed_landmarks:
+        items:
+          A:
+            lore:
+            - '&6▶ &8描述'
+            - '&a%landmark_description%'
+            - ''
+            - '&6▶ &8地标信息'
+            - '&a▸&7创建玩家：%landmark_owner%'
+            - '&a▸&7地标类型：%landmark_category%'
+            - '&a▸&7访问流量：%landmark_visits% &7次'
+            - '&a▸&7传送价格：%landmark_price%'
+            - '&a▸&7公开状态：%landmark_private%'
+            - ''
+            - '&6▶ &8操作'
+            - '&7•&a鼠标左键&a➤&f传送'
+            - '&7•&e鼠标右键&a➤&f管理地标'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+menus_en:
+  admin_landmarks:
+    v1:
+      admin_landmarks:
+        items:
+          Q:
+            lore:
+              - "&fSearching: %current_search%"
+              - "&aLeft: Search"
+              - "&eRight: Clear"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      admin_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&aLeft: Manage'
+            action: open_gui:landmark_manage:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - '&aClick to switch'
+            action: filter_toggle
+    v3:
+      admin_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fManage'
+            action: open_gui:landmark_manage:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSwitch'
+            action: filter_toggle
+    v5:
+      admin_landmarks:
+        items:
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_admins:
+    v1:
+      landmark_admins:
+        items:
+          A:
+            lore:
+            - '&f(%admin_role%)'
+            - '&fShift+LClick to remove'
+            action: ''
+            shift_left_action: remove_manager:%admin_uuid%
+          T:
+            lore:
+            - '&fClick to add a manager'
+            action: add_manager
+          S:
+            lore:
+            - '&fReturn to landmark management'
+            action: return_landmark_manage
+    v3:
+      landmark_admins:
+        items:
+          A:
+            lore:
+            - '&f(%admin_role%)'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&bShift+Left click&a➤&fRemove'
+            action: ''
+            shift_left_action: remove_manager:%admin_uuid%
+    v5:
+      landmark_admins:
+        items:
+          T:
+            type: EMERALD
+            name: "&aAdd Admin"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fAdd a manager"
+            action: "add_manager"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_blacklist:
+    v1:
+      landmark_blacklist:
+        items:
+          A:
+            lore:
+            - '&fShift+LClick to remove'
+            action: ''
+            shift_left_action: remove_blacklist:%blacklist_uuid%
+          T:
+            lore:
+            - '&fClick to add a player'
+            action: add_blacklist
+          S:
+            lore:
+            - '&fReturn to landmark management'
+            action: return_landmark_manage
+    v5:
+      landmark_blacklist:
+        items:
+          T:
+            type: REDSTONE
+            name: "&cAdd Blacklist"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fAdd a player"
+            action: "add_blacklist"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  landmark_color_select:
+    v1:
+      landmark_color_select:
+        items:
+          A:
+            lore:
+            - '&fTarget: %color_target%'
+            - '&fPreview: %color_sample%'
+            - '&fPermission: %color_permission%'
+            - '%color_purchase_price%'
+            - '%color_purchase_hint%'
+            - '&aClick to use this color'
+            action: select_landmark_color:%color_id%
+            shift_right_action: buy_landmark_color:%color_id%
+          C:
+            lore:
+            - '&fTarget: %color_target%'
+            - '&fCurrent font: %color_bold_status%'
+            - '&fPermission: %color_bold_permission%'
+            - '%color_bold_purchase_price%'
+            - '%color_bold_purchase_hint%'
+            - '&aClick to toggle'
+            action: toggle_landmark_text_bold
+            shift_right_action: buy_landmark_bold
+          Q:
+            lore:
+            - '&7Clears custom color and bold'
+            - '&aClick to use plugin default color'
+            action: clear_landmark_color
+          X:
+            lore:
+            - '&fReturn to landmark management'
+            action: return_landmark_manage
+    v3:
+      landmark_color_select:
+        items:
+          A:
+            lore:
+            - '&fTarget: %color_target%'
+            - '&fPreview: %color_sample%'
+            - '&fPermission: %color_permission%'
+            - '%color_purchase_price%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fUse this color'
+            - '%color_purchase_hint%'
+            action: select_landmark_color:%color_id%
+            shift_right_action: buy_landmark_color:%color_id%
+          C:
+            lore:
+            - '&fTarget: %color_target%'
+            - '&fCurrent font: %color_bold_status%'
+            - '&fPermission: %color_bold_permission%'
+            - '%color_bold_purchase_price%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fToggle'
+            - '%color_bold_purchase_hint%'
+            action: toggle_landmark_text_bold
+            shift_right_action: buy_landmark_bold
+          Q:
+            lore:
+            - '&7Clears custom color and bold'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fUse plugin default color'
+            action: clear_landmark_color
+          P:
+            lore:
+            - '&fCurrent: %current_page%/%total_pages%'
+            action: prev_page
+          N:
+            lore:
+            - '&fCurrent: %current_page%/%total_pages%'
+            action: next_page
+    v4:
+      landmark_color_select:
+        items:
+          P:
+            lore:
+            - '&6▶ &8Page details'
+            - '&a▸&7Current: %current_page%/%total_pages%'
+            action: prev_page
+          N:
+            lore:
+            - '&6▶ &8Page details'
+            - '&a▸&7Current: %current_page%/%total_pages%'
+            action: next_page
+  landmark_manage:
+    v1:
+      landmark_manage:
+        items:
+          R:
+            lore:
+              - "&7Renewals: &f%renewal_periods% (%renewal_days% days)"
+              - "&7Total renewal cost: &6%renewal_total_cost% %renewal_currency%"
+              - ""
+              - "&eShift + Left click &7| &fAdd %renewal_period_days% days"
+              - "&eShift + Right click &7| &fRemove %renewal_period_days% days"
+              - "&8Payment is only taken when you save."
+            shift_left_action: "increase_landmark_renewal"
+            shift_right_action: "decrease_landmark_renewal"
+          Z:
+            lore:
+              - "&7Server: &f%landmark_server%"
+              - "&7World: &f%landmark_world%"
+              - "&7Coordinates: &f%landmark_location%"
+              - ""
+              - "&eLeft click &7| &fUse your current position"
+            action: "set_location"
+          A:
+            lore:
+              - "&7Current name:"
+              - "%landmark_name%"
+              - ""
+              - "&eLeft click &7| &fChange name"
+              - "&eRight click &7| &fSet name color"
+            action: "set_name"
+            right_action: "open_landmark_color:name"
+          S:
+            lore:
+              - "&eLeft click &7| &fView or edit landmark managers"
+            action: "open_admin_interface"
+          W:
+            lore:
+              - "&eLeft click &7| &fUse the held item as the icon"
+              - "&eRight click: restore server default icon"
+            action: "set_icon"
+            right_action: "reset_icon"
+          O:
+            lore:
+              - "&7Visibility: &f%landmark_private%"
+              - ""
+              - "&eLeft click &7| &fToggle public or private"
+              - "&8Saving as private clears this landmark's favorites."
+            action: "toggle_private"
+          B:
+            lore:
+              - "&7Current description:"
+              - "%landmark_description%"
+              - ""
+              - "&eLeft click &7| &fChange description"
+              - "&eRight click &7| &fSet description color"
+            action: "set_description"
+            right_action: "open_landmark_color:description"
+          C:
+            lore:
+              - "&7Current category: &f%landmark_category%"
+              - ""
+              - "&eLeft click &7| &fChoose a category"
+            action: "set_category"
+          D:
+            lore:
+              - "&7Teleport price: %landmark_price%"
+              - ""
+              - "&eLeft click &7| &fEdit teleport price"
+            action: "set_price"
+          E:
+            lore:
+              - "&cDeletion cannot be undone."
+              - ""
+              - "&eLeft click &7| &fRequest deletion confirmation"
+            action: "delete_landmark"
+          H:
+            lore:
+              - "&7Blocked players cannot teleport, favorite, or review."
+              - ""
+              - "&eLeft click &7| &fManage blacklist"
+            action: "open_blacklist_interface"
+          Q:
+            lore:
+              - "%landmark_expiration_status%"
+              - "%landmark_expiration_detail%"
+              - ""
+              - "&eLeft click &7| &fSave landmark changes"
+            action: "save_landmark"
+          X:
+            lore:
+              - "&eLeft click &7| &fReturn to My Landmarks"
+              - "&8Returning does not save or charge you."
+            action: "open_gui:my_landmarks"
+    v2:
+      landmark_manage:
+        items:
+          R:
+            lore:
+            - '&6➥ &8Renewal details'
+            - '&a▸ &7Renewals: &f%renewal_periods% (%renewal_days% days)'
+            - '&a▸ &7Total renewal cost: &6%renewal_total_cost% %renewal_currency%'
+            - ''
+            - '&6➥ &8Payment'
+            - '&a▸ &7Payment is only taken when you save.'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aShift + Left click &a➤ &fAdd %renewal_period_days% days'
+            - '&7▪ &eShift + Right click &a➤ &fRemove %renewal_period_days% days'
+            shift_left_action: increase_landmark_renewal
+            shift_right_action: decrease_landmark_renewal
+          Z:
+            lore:
+            - '&6➥ &8Location'
+            - '&a▸ &7Server: &f%landmark_server%'
+            - '&a▸ &7World: &f%landmark_world%'
+            - '&a▸ &7Coordinates: &f%landmark_location%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fUse your current position'
+            action: set_location
+          A:
+            lore:
+            - '&6➥ &8Current name'
+            - '&a▸ %landmark_name%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fChange name'
+            - '&7▪ &eRight click &a➤ &fSet name color'
+            action: set_name
+            right_action: open_landmark_color:name
+          S:
+            lore:
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fView or edit landmark managers'
+            action: open_admin_interface
+          W:
+            lore:
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fUse the held item as the icon'
+            - '&7▪ &eRight click &a➤ &fRestore server default icon'
+            action: set_icon
+            right_action: reset_icon
+          O:
+            lore:
+            - '&6➥ &8Visibility'
+            - '&a▸ &7Visibility: &f%landmark_private%'
+            - ''
+            - '&6➥ &8Notes'
+            - '&a▸ &7Saving as private clears this landmark''s favorites.'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fToggle public or private'
+            action: toggle_private
+          B:
+            lore:
+            - '&6➥ &8Current description'
+            - '&a▸ %landmark_description%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fChange description'
+            - '&7▪ &eRight click &a➤ &fSet description color'
+            action: set_description
+            right_action: open_landmark_color:description
+          C:
+            lore:
+            - '&6➥ &8Category details'
+            - '&a▸ &7Current category: &f%landmark_category%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fChoose a category'
+            action: set_category
+          D:
+            lore:
+            - '&6➥ &8Price details'
+            - '&a▸ &7Teleport price: %landmark_price%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fEdit teleport price'
+            action: set_price
+          E:
+            lore:
+            - '&6➥ &8Warning'
+            - '&a▸ &cDeletion cannot be undone.'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fRequest deletion confirmation'
+            action: delete_landmark
+          H:
+            lore:
+            - '&6➥ &8Notes'
+            - '&a▸ &7Blocked players cannot teleport, favorite, or review.'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fManage blacklist'
+            action: open_blacklist_interface
+          Q:
+            lore:
+            - '&6➥ &8Expiration'
+            - '&a▸ %landmark_expiration_status%'
+            - '&a▸ %landmark_expiration_detail%'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fSave landmark changes'
+            action: save_landmark
+          X:
+            lore:
+            - '&6➥ &8Notes'
+            - '&a▸ &7Returning does not save or charge you.'
+            - ''
+            - '&6➥ &8Controls'
+            - '&7▪ &aLeft click &a➤ &fReturn to My Landmarks'
+            action: open_gui:my_landmarks
+    v3:
+      landmark_manage:
+        items:
+          R:
+            lore:
+            - '&6▶ &8Renewal details'
+            - '&a▸ &7Renewals: &f%renewal_periods% (%renewal_days% days)'
+            - '&a▸ &7Total renewal cost: &6%renewal_total_cost% %renewal_currency%'
+            - ''
+            - '&6▶ &8Payment'
+            - '&a▸ &7Payment is only taken when you save.'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&bShift+Left click&a➤&fAdd %renewal_period_days% days'
+            - '&7•&bShift+Right click&a➤&fRemove %renewal_period_days% days'
+            - '&7•&eRight click&a➤&fClear pending renewals'
+            right_action: clear_landmark_renewal
+            shift_left_action: increase_landmark_renewal
+            shift_right_action: decrease_landmark_renewal
+          Z:
+            lore:
+            - '&6▶ &8Location'
+            - '&a▸ &7Server: &f%landmark_server%'
+            - '&a▸ &7World: &f%landmark_world%'
+            - '&a▸ &7Coordinates: &f%landmark_location%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fUse your current position'
+            action: set_location
+          A:
+            lore:
+            - '&6▶ &8Current name'
+            - '&a▸ %landmark_name%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fChange name'
+            - '&7•&eRight click&a➤&fSet name color'
+            action: set_name
+            right_action: open_landmark_color:name
+          O:
+            lore:
+            - '&6▶ &8Visibility'
+            - '&a▸ &7Visibility: &f%landmark_private%'
+            - ''
+            - '&6▶ &8Notes'
+            - '&a▸ &7Saving as private clears this landmark''s favorites.'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fToggle public or private'
+            action: toggle_private
+          B:
+            lore:
+            - '&6▶ &8Current description'
+            - '&a▸ %landmark_description%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fChange description'
+            - '&7•&eRight click&a➤&fSet description color'
+            action: set_description
+            right_action: open_landmark_color:description
+          C:
+            lore:
+            - '&6▶ &8Category details'
+            - '&a▸ &7Current category: &f%landmark_category%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fChoose a category'
+            action: set_category
+          D:
+            lore:
+            - '&6▶ &8Price details'
+            - '&a▸ &7Teleport price: %landmark_price%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fEdit teleport price'
+            action: set_price
+          E:
+            lore:
+            - '&6▶ &8Warning'
+            - '&a▸ &cDeletion cannot be undone.'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fRequest deletion confirmation'
+            action: delete_landmark
+          H:
+            lore:
+            - '&6▶ &8Notes'
+            - '&a▸ &7Blocked players cannot teleport, favorite, or review.'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fManage blacklist'
+            action: open_blacklist_interface
+          Q:
+            lore:
+            - '&6▶ &8Expiration'
+            - '&a▸ %landmark_expiration_status%'
+            - '&a▸ %landmark_expiration_detail%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSave landmark changes'
+            action: save_landmark
+          X:
+            lore:
+            - '&6▶ &8Notes'
+            - '&a▸ &7Returning does not save or charge you.'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fReturn to My Landmarks'
+            action: open_gui:my_landmarks
+    v147:
+      # Landmark Management — edit single landmark properties
+      # Title map: shape = owner/admin layout title, admin_shape = manager (other's landmark) layout title.
+      # Legacy form also works: title: "..." + admin_title: "...".
+      landmark_manage:
+        title:
+          shape: "&aManage Landmark"
+          admin_shape: "&aManage Other Landmark"
+        shape:
+          - "####Z####"
+          - "#A#S#W#O#"
+          - "#B#C#D#E#"
+          - "H###Q###X"
+        admin_shape:
+          - "####Z####"
+          - "#A##W##O#"
+          - "#B##C##D#"
+          - "####Q###X"
+        items:
+          Z:
+            type: ENDER_PEARL
+            name: "&aSet Teleport Point"
+            lore:
+              - "&fServer: %landmark_server%"
+              - "&fLocation: %landmark_location%"
+              - "&fWorld: %landmark_world%"
+              - "&aClick to use your current position"
+            action: "set_location"
+          A:
+            type: NAME_TAG
+            name: "&aSet Name"
+            lore:
+              - "&fCurrent name:"
+              - "%landmark_name%"
+              - "&aLeft: Change name"
+              - "&eRight: Set name color"
+            action: "set_name"
+            right_action: "open_landmark_color:name"
+          S:
+            type: PLAYER_HEAD
+            name: "&aManagers"
+            lore:
+              - "&aClick to manage managers"
+              - "&aAfter adding or removing managers"
+              - "&areturn to this screen and save"
+            action: "open_admin_interface"
+          W:
+            type: ITEM_FRAME
+            name: "&aSet Icon"
+            lore:
+              - "&aLeft click: set held item"
+              - "&eRight click: restore server default icon"
+            action: "set_icon"
+            right_action: "reset_icon"
+          O:
+            type: OAK_DOOR
+            name: "&aVisibility"
+            lore:
+              - "&fCurrent: %landmark_private%"
+              - "&7Private landmarks are only visible to the owner, managers, and OPs"
+              - "&7Turning private clears all favorites for this landmark"
+              - "&aClick to toggle"
+            action: "toggle_private"
+          B:
+            type: PAPER
+            name: "&aSet Description"
+            lore:
+              - "&fCurrent description:"
+              - "%landmark_description%"
+              - "&aLeft: Change description"
+              - "&eRight: Set description color"
+            action: "set_description"
+            right_action: "open_landmark_color:description"
+          C:
+            type: BOOKSHELF
+            name: "&aSet Category"
+            lore:
+              - "&fCurrent: %landmark_category%"
+              - "&aClick to change"
+            action: "set_category"
+          D:
+            type: GOLD_INGOT
+            name: "&aSet Price"
+            lore:
+              - "&fCurrent: %landmark_price%"
+              - "&aClick to change"
+            action: "set_price"
+          E:
+            type: RED_WOOL
+            name: "&cDelete"
+            lore:
+              - "&cDelete this landmark"
+              - "&cCannot be undone!"
+            action: "delete_landmark"
+          H:
+            type: BLACK_BANNER
+            name: "&cBlacklist"
+            lore:
+              - "&fClick to manage this landmark's blacklist"
+              - "&7Blacklisted players cannot teleport, favorite, or review"
+            action: "open_blacklist_interface"
+          Q:
+            type: GREEN_WOOL
+            name: "&aSave"
+            lore:
+              - "&aSave all changes"
+              - "%landmark_expiration_status%"
+              - "%landmark_expiration_detail%"
+            action: "save_landmark"
+          X:
+            type: BARRIER
+            name: "&cCancel"
+            lore:
+              - "&fReturn to my landmarks"
+            action: "open_gui:my_landmarks"
+          "#":
+            type: BLACK_STAINED_GLASS_PANE
+            name: " "
+    v5:
+      landmark_manage:
+        items:
+          S:
+            type: PLAYER_HEAD
+            name: "&aManagers"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fView or edit landmark managers"
+            action: "open_admin_interface"
+          W:
+            type: ITEM_FRAME
+            name: "&aSet Icon"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fUse the held item as the icon"
+              - "&7•&eRight click&a➤&fRestore server default icon"
+            action: "set_icon"
+            right_action: "reset_icon"
+          H:
+            type: BLACK_BANNER
+            name: "&cBlacklist"
+            lore:
+              - "&6▶ &8Notes"
+              - "&a▸&7Blocked players cannot teleport, favorite, or review."
+              - ""
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fManage blacklist"
+            action: "open_blacklist_interface"
+          X:
+            type: BARRIER
+            name: "&cCancel"
+            lore:
+              - "&6▶ &8Notes"
+              - "&a▸&7Returning does not save or charge you."
+              - ""
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fReturn to My Landmarks"
+            action: "open_gui:my_landmarks"
+    v6:
+      landmark_manage:
+        items:
+          W:
+            lore:
+              - "&aHold item & click to set"
+            action: "set_icon"
+  landmark_reviews:
+    v1:
+      landmark_reviews:
+        items:
+          B:
+            lore:
+            - '&aClick to rate and review this landmark'
+            action: rate_current_landmark
+    v3:
+      landmark_reviews:
+        items:
+          W:
+            lore:
+            - '&fOwner: &e%landmark_owner%'
+            - '&fCategory: &e%landmark_category%'
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - '&fRating: &e%landmark_rating%'
+            - '&fReviews: &e%rating_count%'
+          A:
+            lore:
+            - '&fScore: %review_score%'
+            - '&fComment:'
+            - '%review_comment%'
+            - ''
+            - '&fDate: %review_date%'
+            - '&fTime: %review_time%'
+            - '%review_report_hint%'
+          S:
+            lore:
+            - '&fScore: %own_review_score%'
+            - '&fComment:'
+            - '%own_review_comment%'
+            - '&fDate: %own_review_date%'
+            - '&fTime: %own_review_time%'
+            - ''
+            - '%own_review_delete_hint%'
+            - '%own_review_delete_note%'
+            shift_left_action: delete_own_review
+    v5:
+      landmark_reviews:
+        items:
+          F:
+            type: BOOK
+            name: "&aMain Menu"
+            action: "open_gui:main_menu"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  main:
+    v1:
+      main_menu:
+        items:
+          Q:
+            lore:
+              - "&fSearching: %current_search%"
+              - "&aLeft: Search"
+              - "&eRight: Clear"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      main_menu:
+        items:
+          W:
+            lore:
+            - '&fView & manage your landmarks'
+            action: open_gui:my_landmarks
+          1:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          2:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          3:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          4:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          5:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          6:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          7:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - '&aClick to buy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&aLeft: Teleport'
+            - '&eRight: %favorite_action_en%'
+            - '&bShift+Left: Reviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - '&aClick to switch'
+            action: filter_toggle
+          S:
+            lore:
+            - '&fView bookmarked landmarks'
+            action: open_gui:my_favorites
+          C:
+            lore:
+            - '&aCreate a new landmark'
+            - '&fCost: %create_cost% %create_currency%'
+            - '&fExpiration: %create_expiration%'
+            action: create_landmark_chat
+          T:
+            lore:
+            - '&fShow landmarks in the Farms category'
+            action: open_category:main2:%category_id%
+          Y:
+            lore:
+            - '&fShow landmarks in the Shops category'
+            action: open_category:main2:%category_id%
+          U:
+            lore:
+            - '&fShow landmarks in the Arenas category'
+            action: open_category:main2:%category_id%
+          I:
+            lore:
+            - '&fShow landmarks in the Builds category'
+            action: open_category:main2:%category_id%
+    v3:
+      main_menu:
+        items:
+          1:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          2:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          3:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          4:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          5:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          6:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          7:
+            lore:
+            - '&fStatus: %pin_status%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&fExpires: &e%pin_expires%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fBuy or use this slot'
+            action: pin_slot:%pin_slot%
+            right_action: pin_slot_favorite:%pin_slot%
+            shift_left_action: pin_slot_reviews:%pin_slot%
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fTeleport'
+            - '&7•&eRight click&a➤%favorite_action_en%'
+            - '&7•&bShift+Left click&a➤&fReviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSwitch'
+            action: filter_toggle
+          C:
+            lore:
+            - '&fCost: %create_cost% %create_currency%'
+            - '&fExpiration: %create_expiration%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fCreate a new landmark'
+            action: create_landmark_chat
+    v5:
+      main_menu:
+        items:
+          C:
+            lore:
+              - "&6▶ &8Creation details"
+              - "&a▸&7Cost: %create_cost% %create_currency%"
+              - "&a▸&7Expiration: %create_expiration%"
+              - ""
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fCreate a new landmark"
+            action: "create_landmark_chat"
+          W:
+            type: BEACON
+            name: "&aMy Landmarks"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fView & manage your landmarks"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  main2:
+    v1:
+      main2:
+        items:
+          Q:
+            lore:
+              - "&fSearching: %current_search%"
+              - "&aLeft: Search"
+              - "&eRight: Clear"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      main2:
+        items:
+          W:
+            lore:
+            - '&fView & manage your landmarks'
+            action: open_gui:my_landmarks
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&aLeft: Teleport'
+            - '&eRight: %favorite_action_en%'
+            - '&bShift+Left: Reviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - '&aClick to switch'
+            action: filter_toggle
+          S:
+            lore:
+            - '&fView bookmarked landmarks'
+            action: open_gui:my_favorites
+          C:
+            lore:
+            - '&aCreate a new landmark'
+            - '&fCost: %create_cost% %create_currency%'
+            - '&fExpiration: %create_expiration%'
+            action: create_landmark_chat
+    v3:
+      main2:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fTeleport'
+            - '&7•&eRight click&a➤%favorite_action_en%'
+            - '&7•&bShift+Left click&a➤&fReviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSwitch'
+            action: filter_toggle
+          C:
+            lore:
+            - '&fCost: %create_cost% %create_currency%'
+            - '&fExpiration: %create_expiration%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fCreate a new landmark'
+            action: create_landmark_chat
+    v5:
+      main2:
+        items:
+          C:
+            lore:
+              - "&6▶ &8Creation details"
+              - "&a▸&7Cost: %create_cost% %create_currency%"
+              - "&a▸&7Expiration: %create_expiration%"
+              - ""
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fCreate a new landmark"
+            action: "create_landmark_chat"
+          W:
+            type: BEACON
+            name: "&aMy Landmarks"
+            lore:
+              - "&6▶ &8Controls"
+              - "&7•&aLeft click&a➤&fView & manage your landmarks"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  managed_landmarks:
+    v1:
+      managed_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fOwner: %landmark_owner%'
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fPrice: %landmark_price%'
+            - '&fVisibility: %landmark_private%'
+            - '&fExpiration: %landmark_expiration%'
+            - ''
+            - '&aLeft: Teleport'
+            - '&eRight: Manage'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+    v3:
+      managed_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fOwner: %landmark_owner%'
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fPrice: %landmark_price%'
+            - '&fVisibility: %landmark_private%'
+            - '&fExpiration: %landmark_expiration%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fTeleport'
+            - '&7•&eRight click&a➤&fManage'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+    v5:
+      managed_landmarks:
+        items:
+          F:
+            type: BOOK
+            name: "&aBack to My Landmarks"
+            action: "open_gui:my_landmarks"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  my_favorites:
+    v1:
+      my_favorites:
+        items:
+          Q:
+            lore:
+              - "&fSearching: %current_search%"
+              - "&aLeft: Search"
+              - "&eRight: Clear"
+            action: "search"
+            right_action: "clear_search"
+    v2:
+      my_favorites:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&aLeft: Teleport'
+            - '&eRight: Unfavorite'
+            - '&bShift+Left: Reviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - '&aClick to switch'
+            action: filter_toggle
+    v3:
+      my_favorites:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fOwner: %landmark_owner%'
+            - '&fCreated: %landmark_date%'
+            - '&fExpiration: %landmark_expiration%'
+            - '&fRating: %landmark_rating%'
+            - '&fFavorite heat: %landmark_weekly%'
+            - '&fPrice: %landmark_price%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fTeleport'
+            - '&7•&eRight click&a➤&fUnfavorite'
+            - '&7•&bShift+Left click&a➤&fReviews'
+            action: teleport:%landmark_id%
+            right_action: toggle_favorite:%landmark_id%
+            shift_left_action: view_reviews:%landmark_id%
+          F:
+            lore:
+            - '&fCurrent: %current_filter%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSwitch'
+            action: filter_toggle
+    v5:
+      my_favorites:
+        items:
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+          S:
+            type: NETHER_STAR
+            name: "&aMain Menu"
+            action: "open_gui:main_menu"
+  my_landmarks:
+    v1:
+      my_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fOwner: %landmark_owner%'
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fPrice: %landmark_price%'
+            - '&fVisibility: %landmark_private%'
+            - '&fExpiration: %landmark_expiration%'
+            - ''
+            - '&aLeft: Teleport'
+            - '&eRight: Manage'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+          S:
+            lore:
+            - '&aView landmarks where you have manager access'
+            action: open_gui:managed_landmarks
+          Q:
+            lore:
+            - '&fPending: &6%pending_income% coins'
+            - '&fTax rate: &e%income_tax_rate%%'
+            - '&fClaimable: &6%claimable_income% coins'
+            - '&aClick to claim'
+            action: claim_income
+    v3:
+      my_landmarks:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fOwner: %landmark_owner%'
+            - '&fCategory: %landmark_category%'
+            - '&fVisits: %landmark_visits%'
+            - '&fPrice: %landmark_price%'
+            - '&fVisibility: %landmark_private%'
+            - '&fExpiration: %landmark_expiration%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fTeleport'
+            - '&7•&eRight click&a➤&fManage'
+            action: teleport:%landmark_id%
+            right_action: open_gui:landmark_manage:%landmark_id%
+          Q:
+            lore:
+            - '&fPending: &6%pending_income% coins'
+            - '&fTax rate: &e%income_tax_rate%%'
+            - '&fClaimable: &6%claimable_income% coins'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fClaim'
+            action: claim_income
+    v5:
+      my_landmarks:
+        items:
+          F:
+            type: BOOK
+            name: "&aMain Menu"
+            action: "open_gui:main_menu"
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  pin_landmark_select:
+    v1:
+      pin_landmark_select:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fServer: %landmark_server%'
+            - '&aClick to select this landmark'
+            action: select_pin_landmark:%landmark_id%
+    v3:
+      pin_landmark_select:
+        items:
+          A:
+            lore:
+            - '&fDescription'
+            - '&a%landmark_description%'
+            - ''
+            - '&fCategory: %landmark_category%'
+            - '&fServer: %landmark_server%'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSelect this landmark'
+            action: select_pin_landmark:%landmark_id%
+    v5:
+      pin_landmark_select:
+        items:
+          N:
+            type: ARROW
+            name: "&aPrevious (%current_page%/%total_pages%)"
+            action: "prev_page"
+          P:
+            type: ARROW
+            name: "&aNext (%current_page%/%total_pages%)"
+            action: "next_page"
+  pin_purchase:
+    v1:
+      pin_purchase:
+        items:
+          A:
+            lore:
+            - '&fSlot: &e#%pin_slot%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - ''
+            - '&aClick to select one of your landmarks'
+            action: open_pin_landmark_select
+          B:
+            lore:
+            - '&fLandmark: &e%pin_selected_landmark%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&aClicking confirm charges and saves'
+            action: confirm_pin_purchase
+    v3:
+      pin_purchase:
+        items:
+          A:
+            lore:
+            - '&fSlot: &e#%pin_slot%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fSelect one of your landmarks'
+            action: open_pin_landmark_select
+          B:
+            lore:
+            - '&fLandmark: &e%pin_selected_landmark%'
+            - '&fCost: &6%pin_cost% coins'
+            - '&fDuration: &e%pin_days% days'
+            - '&7Payment is taken when you confirm'
+            - ''
+            - '&6▶ &8Controls'
+            - '&7•&aLeft click&a➤&fConfirm purchase'
+            action: confirm_pin_purchase
+          C:
+            lore:
+            - '&7No charge, no save'
+            action: cancel_pin_purchase
+    v4:
+      pin_purchase:
+        items:
+          C:
+            lore:
+            - '&6▶ &8Notes'
+            - '&a▸&7No charge, no save'
+            action: cancel_pin_purchase

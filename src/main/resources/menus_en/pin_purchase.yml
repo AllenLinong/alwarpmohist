@@ -1,0 +1,48 @@
+config_version: 6
+
+pin_purchase:
+  title: "&aBuy Pinned Slot"
+  shape:
+    - "#########"
+    - "####A####"
+    - "##B###C##"
+    - "#########"
+  items:
+    A:
+      type: OAK_SIGN
+      name: "&e%pin_selected_landmark%"
+      lore:
+        - "&6▶ &8Pin details"
+        - "&a▸&7Slot: &e#%pin_slot%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSelect one of your landmarks"
+      action: "open_pin_landmark_select"
+    B:
+      type: LIME_WOOL
+      name: "&aConfirm"
+      lore:
+        - "&6▶ &8Pin details"
+        - "&a▸&7Landmark: &e%pin_selected_landmark%"
+        - "&a▸&7Cost: &6%pin_cost% coins"
+        - "&a▸&7Duration: &e%pin_days% days"
+        - "&a▸&7Payment is taken when you confirm"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fConfirm purchase"
+      action: "confirm_pin_purchase"
+    C:
+      type: RED_WOOL
+      name: "&cCancel"
+      lore:
+        - "&6▶ &8Notes"
+        - "&a▸&7No charge, no save"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fCancel purchase"
+      action: "cancel_pin_purchase"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

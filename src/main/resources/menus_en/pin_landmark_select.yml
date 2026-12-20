@@ -1,0 +1,49 @@
+config_version: 5
+
+pin_landmark_select:
+  title: "&aSelect Landmark to Pin"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#######P"
+  items:
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8Description"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Category: %landmark_category%"
+        - "&a▸&7Server: %landmark_server%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSelect this landmark"
+      action: "select_pin_landmark:%landmark_id%"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

@@ -1,0 +1,56 @@
+# ============================================================
+# ALwarp — Paper/Folia 系核心专用描述文件 (paper-plugin.yml)
+# ============================================================
+# Paper 系核心（Paper/Folia/Purpur/Luminol/Lophine 等）会优先读取
+# 本文件并忽略 plugin.yml；Spigot 系核心则忽略本文件。
+#
+# 运行时依赖由 loader 指定的 ALwarpLoader 下载（缓存于
+# plugins/ALwarp/libraries/），下载源自动回退：
+#   谷歌镜像(海外) → Maven 官方 → 阿里云 → 腾讯云
+# 因此国内服务器不再依赖谷歌镜像，可正常启动。
+#
+# 注意：paper-plugin.yml 不支持 commands 声明。为与 plugin.yml 保持一致，
+# 权限在 ALwarp#onLoad 中补注册，命令在 onEnable/registerCommands 中
+# 通过 Paper 的 LifecycleEvents.COMMANDS 注册。
+# 版本号与 plugin.yml 保持同步。
+# ============================================================
+
+name: ALwarp
+version: '1.4.9'
+main: com.alwarp.ALwarp
+api-version: '1.20'
+loader: com.alwarp.bootstrap.ALwarpLoader
+# Paper/Folia 优先读取本文件，必须在这里声明顶层 folia-supported。
+folia-supported: true
+
+# 对应 plugin.yml 的 softdepend：只保证加载顺序，均为可选依赖。
+# 除 Vault（直接调用其经济 API）外，其余插件均通过反射访问，
+# 不需要合并类路径。
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    CraftEngine:
+      load: BEFORE
+      required: false
+    ItemsAdder:
+      load: BEFORE
+      required: false
+    Oraxen:
+      load: BEFORE
+      required: false
+    YiyunCEskin:
+      load: BEFORE
+      required: false
+    squaremap:
+      load: BEFORE
+      required: false
+      join-classpath: true

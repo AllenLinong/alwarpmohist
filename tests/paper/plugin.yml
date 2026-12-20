@@ -1,0 +1,5 @@
+name: ALwarpCommandProbe
+version: '1'
+main: test.CommandProbe
+api-version: '1.21'
+softdepend: [ALwarp]

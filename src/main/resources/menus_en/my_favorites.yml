@@ -1,0 +1,90 @@
+﻿# My Favorites - bookmarked landmarks
+config_version: 6
+
+my_favorites:
+  title: "&aMy Favorites"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#AAAAAAA#"
+    - "#########"
+    - "N#Q#F#S#P"
+  items:
+    A:
+      type: COMPASS
+      name: "&e%landmark_name%"
+      lore:
+        - "&6▶ &8Description"
+        - "&a%landmark_description%"
+        - ""
+        - "&6▶ &8Landmark details"
+        - "&a▸&7Category: %landmark_category%"
+        - "&a▸&7Visits: %landmark_visits%"
+        - "&a▸&7Owner: %landmark_owner%"
+        - "&a▸&7Created: %landmark_date%"
+        - "&a▸&7Expiration: %landmark_expiration%"
+        - "&a▸&7Rating: %landmark_rating%"
+        - "&a▸&7Favorite heat: %landmark_weekly%"
+        - "&a▸&7Price: %landmark_price%"
+        - "&a▸&7Server: %landmark_server%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fTeleport"
+        - "&7•&eRight click&a➤&fUnfavorite"
+        - "&7•&bShift+Left click&a➤&fReviews"
+      action: "teleport:%landmark_id%"
+      right_action: "toggle_favorite:%landmark_id%"
+      shift_left_action: "view_reviews:%landmark_id%"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    Q:
+      type: COMPASS
+      name: "&aSearch"
+      lore:
+        - "&6▶ &8Search information"
+        - "&a▸&7Current search: &f%current_search%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSearch"
+        - "&7•&eRight click&a➤&fClear search"
+      action: "search"
+      right_action: "clear_search"
+    F:
+      type: BOOK
+      name: "&aFilter"
+      lore:
+        - "&6▶ &8Filter details"
+        - "&a▸&7Current: %current_filter%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fSwitch"
+      action: "filter_toggle"
+    S:
+      type: NETHER_STAR
+      name: "&aMain Menu"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fReturn to the main menu"
+      action: "open_gui:main_menu"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "

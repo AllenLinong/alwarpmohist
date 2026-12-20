@@ -1,0 +1,57 @@
+config_version: 4
+
+# Landmark Blacklist - manage players blocked from this landmark
+landmark_blacklist:
+  title: "&aLandmark Blacklist"
+  shape:
+    - "#########"
+    - "#AAAAAAA#"
+    - "N###T#S#P"
+  items:
+    A:
+      type: PLAYER_HEAD
+      name: "&c%blacklist_name%"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&bShift+Left click&a➤&fRemove"
+      action: ""
+      shift_left_action: "remove_blacklist:%blacklist_uuid%"
+    T:
+      type: REDSTONE
+      name: "&cAdd Blacklist"
+      lore:
+        - "&a▸&7Blocked players: &f%landmark_blacklist_count%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fAdd a player"
+      action: "add_blacklist"
+    S:
+      type: BARRIER
+      name: "&cBack"
+      lore:
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fReturn to landmark management"
+      action: "return_landmark_manage"
+    N:
+      type: ARROW
+      name: "&aPrevious (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to previous page"
+      action: "prev_page"
+    P:
+      type: ARROW
+      name: "&aNext (%current_page%/%total_pages%)"
+      lore:
+        - "&6▶ &8Page details"
+        - "&a▸&7Current: %current_page%/%total_pages%"
+        - ""
+        - "&6▶ &8Controls"
+        - "&7•&aLeft click&a➤&fGo to next page"
+      action: "next_page"
+    "#":
+      type: BLACK_STAINED_GLASS_PANE
+      name: " "
